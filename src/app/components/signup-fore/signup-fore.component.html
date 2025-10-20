@@ -1,0 +1,32 @@
+<form #f="ngForm" [formGroup]="form">
+  <div class="form-group">
+    <label>
+      Email
+      <input formControlName="email" type="text" />
+      
+      @if(submitted && email.errors) {
+        @if(email.errors['required']) {
+          <span>This field is required</span>
+        } @else if(email.errors['email']) {
+          <span>Wrong email format please enter valid</span>
+        }
+      }
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>
+      Username
+      <input formControlName="username" type="text" />
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>
+      Password
+      <input type="password" formControlName="password" />
+    </label>
+  </div>
+
+  <button (click)="onSubmit($event)">Submit form</button>
+</form>
